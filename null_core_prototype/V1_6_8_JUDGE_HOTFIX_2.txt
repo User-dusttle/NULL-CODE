@@ -1,0 +1,11 @@
+NULL//CORE v1.6.8 — Judge Hotfix 2
+
+Fixes:
+- Guarantee one opening drifter is present for the Judge's opening "审判！" execution.
+- The first execution now starts shortly after combat begins; if no eligible minion exists, the skill retries after 1 second instead of consuming its full cooldown.
+- Reduce Judge boss bullet cap from 72 to 24.
+- Reduce spiral and skill ring density; reduce cross firing to four radial shots plus one aimed shot at a slower interval.
+- Remove canvas shadow blur from Judge projectile rendering to reduce GPU cost.
+- Preserve Sin, damage reduction (including negative mitigation), paralysis, cross transfer, and boss HP rules.
+
+Validation: JavaScript syntax and ZIP integrity checked. Browser gameplay performance still requires user-side verification.

@@ -1,0 +1,23 @@
+NULL//CORE v1.6.8 — Judge Hotfix 3
+
+Balance and archive update based on player test feedback.
+
+Judge balance:
+- Player/minion sin still increases once every 5 seconds.
+- Judge's passive sin decay is slowed from every 5 seconds to every 18 seconds (1 stack).
+- 「审判！」 now has an independent 8.5-second execution cycle, first cast at about 2.8 seconds; it no longer waits for the full five-skill rotation.
+- If no minion is available, the execution retries after 1 second and requests a drifter if the field is empty.
+- Other four Judge skills continue on their own rotation.
+
+Bullet tuning:
+- Main spiral: 8 -> 10 bullets, projectile speed 150 -> 168, interval 1.85 -> 1.7 seconds.
+- 「吾等无罪」: 10 bullets, speed 180.
+- Cross radial shots: 4 -> 5 plus one aimed shot; speed 156/178; firing interval 4.8 seconds.
+- Judge/cross active bullet budget: 24 -> 32.
+
+Enemy archive:
+- Added a dedicated battle-mechanics section to every dossier entry.
+- Added all four prior refraction bosses, Refraction Judge, and Sin Cross to the archive.
+- Mechanics are visible even before the first encounter; encounter-specific record counters remain unchanged.
+
+Validation: JS syntax, HTML duplicate IDs, and ZIP integrity checked. Browser gameplay still requires user-side verification.
