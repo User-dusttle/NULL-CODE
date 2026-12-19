@@ -1,0 +1,6 @@
+NULL//CORE v1.6.10 — MUSHA / WILL CHIP UPDATE
+
+- Character display name changed from 武士 / SAMURAI to 武者 / MUSHA. Internal character key remains `samurai` to preserve existing saves and unlock data. Character emblem changed to crossed-swords glyph ⚔.
+- Musha Q recovery changed to min(max HP * 40%, damage dealt during Q), capped by missing HP. If no damage is dealt, Q provides no recovery.
+- Added Musha-exclusive Rift Exploration chip: 意志 (samurai-will). While active, the trait's missing-HP damage bonus and attack-speed bonus are both doubled. The defensive reduction trait is unchanged.
+- Chip is available only when playing Musha in 零域探索协议, and remains unique within a run.

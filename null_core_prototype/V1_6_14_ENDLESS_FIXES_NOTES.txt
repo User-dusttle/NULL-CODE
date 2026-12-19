@@ -1,0 +1,10 @@
+NULL//CORE v1.6.14 · ENDLESS SURVIVAL FIXES
+
+1. Removed the Gravity Pickup upgrade from the Endless reward pool.
+2. Endless run settlement grants 20 recruitment beacons per level-up, including the extra level-up earned by defeating an elite. The reward is settled once per run.
+3. Fixed Samurai sword-wave lifetime bounds for the 6000x6000 world; waves no longer disappear when crossing the viewport edge.
+4. Reworked Pulse Generator cadence, radius, damage, and hit eligibility; added a visible expanding pulse effect and HUD level indicator.
+5. Endless automatic target selection prioritizes the nearest valid enemy for drones and Traveller target selection; other auto-seeking skills already use nearest-target sorting.
+6. Smoothed camera follow and initialized the camera at the player's spawn position. Reduced active enemy cap to 24 and capped enemy bullets, hazards, and particles to prevent runaway performance degradation. Endless particle rendering is also budgeted.
+
+Validation: JavaScript syntax checks and archive integrity checks passed. Browser playtesting is still required.
