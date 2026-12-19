@@ -1,7 +1,0 @@
-NULL//CORE v1.6.11 — MUSHA BALANCE UPDATE
-
-- Musha damage reduction trait changed to +1% damage reduction for every 2% maximum HP missing (whole completed 2% thresholds). No other trait values changed.
-- Musha Q / Swordmaster ultimate cooldown increased from 22s to 30s. Duration, HP drain, 1 HP floor, sword-wave attacks, and min(40% max HP, Q damage) recovery remain unchanged.
-- Added a clear active-Q visual state around Musha: layered rotating rings, orbiting blade marks, pulse glow, and a live countdown label above the character.
-- Updated character descriptions to reflect the new defensive trait.
-- Internal character key and existing save data remain unchanged.

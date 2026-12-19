@@ -1,7 +1,0 @@
-NULL//CORE v1.6.9 — SR CHARACTER: MUSHA
-
-武者 / MUSHA (SR), base HP 150.
-Passive: each 1% max HP lost grants +1% damage and attack speed; each 2.5% max HP lost grants 2% damage reduction (max 78% at the 1 HP floor).
-E 剑意: spends 10% current HP while preserving at least 1% max HP; grants equal shield that persists until absorbed; fires mouse-directed sword wave that damages enemies and destroys enemy bullets along its path. Base cooldown 5s.
-Q 剑豪: 10s; costs 5% max HP each second while preserving at least 1 HP; basic attacks become sword waves without E's HP cost; on expiry heals min(40% max HP, damage dealt during Q), capped at max HP.
-Added to SR summon pool at 5% individual rate and shared SR pity; not auto-unlocked.
