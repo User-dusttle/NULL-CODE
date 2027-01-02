@@ -20,30 +20,54 @@ const COOP = (() => {
     let rating=0;try{const {client,user}=await api();const {data}=await client.from('coop_profiles').select('rating_exp').eq('user_id',user.id).maybeSingle();rating=Number(data?.rating_exp)||0;}catch{}
     const rank=rankFor(rating);
     root.innerHTML = `<section class="coop-terminal coop-enter">
-      <header class="coop-hero"><div class="coop-hero-orbit" aria-hidden="true"></div><span>NULL//CORE / CO-OPERATION PROTOCOL 004</span><div class="coop-title-line"><h2>零域<span>协同</span></h2><span class="coop-online-mark"><i></i> LINK READY</span></div><p>建立协同链路，与其他同步者进入同一作战协议。</p><div class="coop-meta"><b>2–4 <small>PLAYERS</small></b><b>180 <small>SECONDS</small></b><b>CR / CC <small>RANK & CREDIT</small></b></div></header>
+      <header class="coop-hero"><div class="coop-hero-orbit" aria-hidden="true"></div><span>NULL//CORE / CO-OPERATION PROTOCOL 004</span><div class="coop-title-line"><div class="coop-heading-group"><h2>零域<span>协同</span></h2><button type="button" class="coop-help-button coop-title-help" data-coop-rules aria-label="查看零域协同游戏规则">?</button></div><span class="coop-online-mark"><i></i> LINK READY</span></div><p>建立协同链路，与其他同步者进入同一作战协议。</p><div class="coop-meta"><b>2–4 <small>PLAYERS</small></b><b>180 <small>SECONDS</small></b><b>CR / CC <small>RANK & CREDIT</small></b></div></header>
       ${message?`<p class="coop-message" role="status">${escapeHtml(message)}</p>`:''}
-      <div class="coop-columns"><article class="coop-panel coop-room-create"><span class="coop-kicker">01 / ROOM CONTROL</span><h3>建立协同链路</h3><p>创建房间并生成唯一房间码。好友输入房间码即可加入。</p><label class="coop-capacity-label">房间人数上限<select data-coop-capacity><option value="2">2 人小队</option><option value="3">3 人小队</option><option value="4" selected>4 人小队</option></select></label><button class="coop-primary-action" type="button" data-coop-create><span>＋</span> 创建协同房间 <i>↗</i></button><div class="coop-join"><input maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="输入 6 位房间码" aria-label="房间码"><button type="button" data-coop-join>加入房间</button></div></article>
-      <article class="coop-panel coop-rank-summary"><span class="coop-kicker">02 / CURRENT RATING</span><div class="coop-rank-top"><div><small>当前协同段位</small><h3>${rank[0]}</h3><b>${rating.toLocaleString()} <small>CR</small></b></div><button type="button" class="coop-help-button" data-coop-rules aria-label="查看协同详细规则">?</button></div><div class="coop-rank-progress"><i style="width:${Math.max(0,Math.min(100,(rating-(rank[1]))/((RANKS[RANKS.findIndex(x=>x[0]===rank[0])+1]?.[1]??5000)-rank[1])*100))}%"></i></div><small class="coop-rank-next">${RANKS.find(x=>x[1]>rating)?`距离下一段位还需 ${(RANKS.find(x=>x[1]>rating)[1]-rating).toLocaleString()} CR`:'已达到当前最高段位'}</small></article></div>
-      <div class="coop-rules-modal" data-coop-rules-modal hidden><div class="coop-rules-backdrop" data-coop-rules-close></div><section class="coop-rules-dialog" role="dialog" aria-modal="true" aria-label="零域协同详细规则"><button class="coop-rules-close" type="button" data-coop-rules-close aria-label="关闭">×</button><span class="coop-kicker">PROTOCOL 004 / RULEBOOK</span><h3>零域协同 · 详细规则</h3><div class="coop-rules-content"><h4>房间与队伍</h4><p>房间支持 2–4 名玩家。房主创建房间后分享 6 位数字房间码；房间处于等待状态时，其他玩家可使用房间码加入。房间人数达到上限后将无法继续加入。</p><h4>段位与 CR</h4><p>协同评级经验（CR）用于计算段位。段位按累计 CR 判定，达到门槛后自动晋升；当前段位只显示在协同主页。</p><div class="coop-rule-ranks">${RANKS.map(r=>`<div><span>${escapeHtml(r[0])}</span><b>${r[1].toLocaleString()} CR</b></div>`).join('')}</div><h4>协同凭证 CC</h4><p>CC 为独立协同凭证，规划用于后续协同奖励与兑换内容。当前版本尚未开放兑换。</p><h4>当前开放范围</h4><p>本阶段开放账号资料、房间创建、房间码加入与成员同步。准备状态、投票、BAN/PICK、独立 BOSS 战、计时结算、排行榜和 CR/CC 奖励将在后续版本接入；目前不会虚构或发放未实现的战斗奖励。</p></div></section></div>
+      <div class="coop-columns"><article class="coop-panel coop-room-create"><span class="coop-kicker">01 / ROOM CONTROL</span><h3>建立协同链路</h3><p>创建房间并生成唯一房间码。好友输入房间码即可加入。</p><label class="coop-capacity-label">房间人数上限<select data-coop-capacity><option value="2">2 人小队</option><option value="3">3 人小队</option><option value="4" selected>4 人小队</option></select></label><div class="coop-room-actions"><button class="coop-primary-action" type="button" data-coop-create><span>＋</span> 创建协同房间 <i>↗</i></button><button class="coop-match-action" type="button" data-coop-match>快速匹配 <i>⌁</i></button></div><div class="coop-join"><input maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="输入 6 位房间码" aria-label="房间码"><button type="button" data-coop-join>加入房间</button></div></article>
+      <article class="coop-panel coop-rank-summary"><span class="coop-kicker">02 / CURRENT RATING</span><div class="coop-rank-top"><div><small>当前协同段位</small><h3>${rank[0]}</h3><b>${rating.toLocaleString()} <small>CR</small></b></div></div><div class="coop-rank-progress"><i style="width:${Math.max(0,Math.min(100,(rating-(rank[1]))/((RANKS[RANKS.findIndex(x=>x[0]===rank[0])+1]?.[1]??5000)-rank[1])*100))}%"></i></div><small class="coop-rank-next">${RANKS.find(x=>x[1]>rating)?`距离下一段位还需 ${(RANKS.find(x=>x[1]>rating)[1]-rating).toLocaleString()} CR`:'已达到当前最高段位'}</small></article></div>
+      <div class="coop-rules-modal" data-coop-rules-modal hidden><div class="coop-rules-backdrop" data-coop-rules-close></div><section class="coop-rules-dialog" role="dialog" aria-modal="true" aria-label="零域协同详细规则"><button class="coop-rules-close" type="button" data-coop-rules-close aria-label="关闭">×</button><span class="coop-kicker">PROTOCOL 004 / RULEBOOK</span><h3>零域协同 · 详细规则</h3><div class="coop-rules-content"><h4>房间与队伍</h4><p>房间支持 2–4 名玩家。房主创建房间后分享 6 位数字房间码；房间处于等待状态时，其他玩家可使用房间码加入。房间人数达到上限后将无法继续加入。</p><h4>段位与 CR</h4><p>协同评级经验（CR）用于计算段位。段位按累计 CR 判定，达到门槛后自动晋升；当前段位只显示在协同主页。</p><div class="coop-rule-ranks">${RANKS.map(r=>`<div><span>${escapeHtml(r[0])}</span><b>${r[1].toLocaleString()} CR</b></div>`).join('')}</div><h4>匹配与作战流程</h4><p>快速匹配会优先寻找仍在等待且未满员的公开房间；若暂时没有合适房间，会为你建立新房间。匹配成功后进入等待房间，后续准备、选角与战斗流程以房间内开放的功能为准。</p><h4>战斗规则（规划）</h4><p>协同作战计划采用队伍共同决策流程：房间成员确认后进入角色与禁选阶段，再共同挑战协同 BOSS。单局目标时长规划为 180 秒。战斗、投票、BAN/PICK 与奖励结算尚未开放，不会提前计入 CR 或 CC。</p><h4>协同凭证 CC</h4><p>CC 为独立协同凭证，规划用于后续协同奖励与兑换内容。当前版本尚未开放兑换。</p><h4>当前开放范围</h4><p>本阶段开放账号资料、房间创建、房间码加入与成员同步。准备状态、投票、BAN/PICK、独立 BOSS 战、计时结算、排行榜和 CR/CC 奖励将在后续版本接入；目前不会虚构或发放未实现的战斗奖励。</p></div></section></div>
     </section>`;
     $('[data-coop-create]',root).addEventListener('click',()=>createRoom(root));
+    $('[data-coop-match]',root).addEventListener('click',()=>quickMatch(root));
     $('[data-coop-join]',root).addEventListener('click',()=>joinRoom(root));
     $('[data-coop-rules]',root).addEventListener('click',()=>{const m=$('[data-coop-rules-modal]',root);m.hidden=false;});
     root.querySelectorAll('[data-coop-rules-close]').forEach(el=>el.addEventListener('click',()=>{$('[data-coop-rules-modal]',root).hidden=true;}));
   }
   function showMessage(root,message) { const el=$('.coop-message',root); if(el) el.textContent=message; else { const p=document.createElement('p');p.className='coop-message';p.textContent=message;root.prepend(p); } }
   async function createRoom(root) {
+    const createButton=$('[data-coop-create]',root);
+    const matchButton=$('[data-coop-match]',root);
     try {
+      if(createButton){createButton.disabled=true;createButton.textContent='正在建立链路…';}
+      if(matchButton) matchButton.disabled=true;
       const {client}=await api();
       const capacity=Number($('[data-coop-capacity]',root)?.value||4);
-      const createButton=$('[data-coop-create]',root);if(createButton){createButton.disabled=true;createButton.textContent='正在建立链路…';}
+      if(![2,3,4].includes(capacity)) throw new Error('房间人数设置无效。');
       const {data,error}=await client.rpc('coop_create_room',{p_capacity:capacity});
-      if(error) throw error;
+      if(error) throw new Error(error.message||'服务器拒绝创建房间');
       const room=Array.isArray(data)?data[0]:data;
-      if(!room?.room_id&&!room?.id) throw new Error('服务端未返回有效房间信息，请检查协同 SQL 版本。');
-      showMessage(root,`房间创建成功，房间码：${room.room_code || room.code || '请刷新房间列表'}。其他玩家可使用房间码加入。`);
-      await renderRoom(root,room.room_id || room.id,room.room_code || room.code);
-    } catch(e) { showMessage(root,`创建房间失败：${e.message}`); } finally {const b=$('[data-coop-create]',root);if(b){b.disabled=false;b.innerHTML='<span>＋</span> 创建协同房间 <i>↗</i>';}}
+      const roomId=room?.room_id||room?.id;
+      const roomCode=String(room?.room_code||room?.code||'').trim();
+      if(!roomId||!/^\d{6}$/.test(roomCode)) throw new Error('服务端返回的房间信息不完整。请在 Supabase 执行最新协同 SQL。');
+      await renderRoom(root,roomId,roomCode);
+      showMessage(root,`房间创建成功，房间码：${roomCode}。`);
+    } catch(e) { showMessage(root,`创建房间失败：${e?.message||String(e)}`); }
+    finally {const b=$('[data-coop-create]',root);if(b){b.disabled=false;b.innerHTML='<span>＋</span> 创建协同房间 <i>↗</i>';}if(matchButton)matchButton.disabled=false;}
+  }
+  async function quickMatch(root) {
+    const matchButton=$('[data-coop-match]',root), createButton=$('[data-coop-create]',root);
+    try {
+      if(matchButton){matchButton.disabled=true;matchButton.textContent='正在搜索队伍…';}
+      if(createButton)createButton.disabled=true;
+      const {client}=await api();
+      const {data,error}=await client.rpc('coop_quick_match');
+      if(error) throw new Error(error.message||'匹配请求失败');
+      const room=Array.isArray(data)?data[0]:data;
+      const roomId=room?.room_id||room?.id, roomCode=String(room?.room_code||room?.code||'').trim();
+      if(!roomId||!/^\d{6}$/.test(roomCode)) throw new Error('匹配服务返回的房间信息不完整，请更新 Supabase 协同迁移。');
+      await renderRoom(root,roomId,roomCode);
+      showMessage(root,'匹配成功，已进入协同房间。');
+    } catch(e) {showMessage(root,`匹配失败：${e?.message||String(e)}`);}
+    finally {const b=$('[data-coop-match]',root);if(b){b.disabled=false;b.innerHTML='快速匹配 <i>⌁</i>';}if(createButton)createButton.disabled=false;}
   }
   async function joinRoom(root) {
     try {
@@ -62,7 +86,7 @@ const COOP = (() => {
     const {data:roomData,error:roomError}=await client.from('coop_rooms').select('capacity,status,owner_id').eq('id',roomId).maybeSingle();if(roomError)throw roomError;
     const {data,error}=await client.from('coop_room_members').select('user_id,nickname,avatar,is_ready,joined_at').eq('room_id',roomId).order('joined_at');
     if(error) throw error;
-    const members=(data||[]).map(m=>{const a=String(m.avatar||'◈');const avatar=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a)&&a.length<=24000?`<img src="${a}" alt="">`:escapeHtml(a);return `<div class="coop-member"><span class="coop-avatar small">${avatar}</span><b>${escapeHtml(m.nickname||'同步者')}</b><small>${m.is_ready?'已准备':'等待准备'}</small></div>`}).join('');
+    const members=(data||[]).map(m=>{const a=String(m.avatar||'◈');const avatar=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a)&&a.length<=24000?`<img src="${escapeHtml(a)}" alt="">`:escapeHtml(a);return `<div class="coop-member"><span class="coop-avatar small">${avatar}</span><b>${escapeHtml(m.nickname||'同步者')}</b><small>${m.is_ready?'已准备':'等待准备'}</small></div>`}).join('');
     root.querySelector('.coop-columns').innerHTML=`<article class="coop-panel coop-room-panel"><span class="coop-kicker">ROOM / WAITING FOR OPERATORS</span><h3>协同房间</h3><div class="coop-room-state"><span>${escapeHtml(roomData?.status==='waiting'?'等待成员加入':roomData?.status||'等待中')}</span><b>${(data||[]).length} / ${roomData?.capacity||4} 人</b></div><div class="coop-room-code">${escapeHtml(code||'------')}</div><button type="button" data-coop-copy>复制房间码</button><div class="coop-members">${members||'等待其他玩家加入…'}</div><p class="coop-room-hint">将 6 位房间码分享给队友。成员加入后会自动同步显示在此处。</p><button type="button" class="coop-secondary" data-coop-refresh>刷新成员</button></article>`;
     root.querySelector('[data-coop-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(String(code||''));showMessage(root,'房间码已复制。');}catch{showMessage(root,'复制失败，请手动记录房间码。');}});
     root.querySelector('[data-coop-refresh]').addEventListener('click',()=>renderRoom(root,roomId,code).catch(e=>showMessage(root,e.message)));
